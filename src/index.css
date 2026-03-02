@@ -1,0 +1,87 @@
+@import url('https://fonts.googleapis.com/css2?family=Poppins:wght@400;600;700&family=Zen+Dots&display=swap');
+
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  :root {
+
+    /* Base */
+    --background: 0 0% 100%;
+    --foreground: 0 0% 12%;
+
+    --card: 0 0% 98%;
+    --card-foreground: 0 0% 12%;
+
+    /* Brand blue */
+    --primary: 219 94% 49%;
+    --primary-foreground: 0 0% 100%;
+
+    /* Black buttons */
+    --secondary: 0 0% 6%;
+    --secondary-foreground: 219 94% 49%;
+
+    /* Secondary text */
+    --muted: 0 0% 96%;
+    --muted-foreground: 0 0% 21%;
+
+    /* Conversion accent (contrast blue) */
+    --accent: 219 94% 35%; /* slightly darker blue for CTAs */
+    --accent-foreground: 0 0% 100%;
+
+    --border: 0 0% 90%;
+    --input: 0 0% 90%;
+
+    --destructive: 0 62.8% 30.6%;
+    --destructive-foreground: 210 40% 98%;
+
+    --border: 217.2 32.6% 17.5%;
+    --input: 217.2 32.6% 17.5%;
+    --ring: 212.7 26.8% 83.9%;
+
+    --radius: 0.5rem;
+  }
+}
+
+@layer base {
+  * {
+    @apply border-border;
+  }
+  body, html {
+    @apply bg-background text-foreground;
+    font-family: 'Poppins', sans-serif;
+  }
+
+  /* Hero should retain default/inherited font (e.g., system or custom) */
+  .hero, .hero * {
+    font-family: inherit;
+  }
+  
+  a, button {
+    /* keep default cursor */
+  }
+}
+
+/* For Webkit-based browsers (Chrome, Safari) */
+.scrollbar-hide::-webkit-scrollbar {
+  display: none;
+}
+
+/* For IE, Edge and Firefox */
+.scrollbar-hide {
+  -ms-overflow-style: none;  /* IE and Edge */
+  scrollbar-width: none;  /* Firefox */
+}
+
+.text-gradient {
+  /* gradient transitions between two blues for text affect */
+  background: linear-gradient(90deg, #0745d5, #0a70ff); /* blue → lighter blue */
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+}
+
+.hero-word-zen {
+  font-family: 'Zen Dots', sans-serif;
+  letter-spacing: 0.01em;
+}
