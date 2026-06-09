@@ -12,6 +12,8 @@ import IntegracionesCRM from '@/pages/services/IntegracionesCRM';
 import AutomatizacionIA from '@/pages/services/AutomatizacionIA';
 import Branding from '@/pages/services/Branding';
 import Analitica from '@/pages/services/Analitica';
+import SoporteWeb from '@/pages/services/SoporteWeb';
+import LandingWeb from '@/pages/LandingWeb';
 import { AnimatePresence } from 'framer-motion';
 import { LanguageProvider } from '@/contexts/LanguageContext';
 
@@ -21,6 +23,8 @@ function App() {
     <LanguageProvider>
       <AnimatePresence mode="wait">
         <Routes location={location} key={location.pathname}>
+          {/* Landing de campaña — sin Header/Footer global */}
+          <Route path="landing-web" element={<LandingWeb />} />
           <Route path="/" element={<Layout />}>
             <Route index element={<Home />} />
             <Route path="contact" element={<Contact />} />
@@ -32,6 +36,7 @@ function App() {
             <Route path="services/automatizacion-ia" element={<AutomatizacionIA />} />
             <Route path="services/branding" element={<Branding />} />
             <Route path="services/analitica" element={<Analitica />} />
+            <Route path="soporteweb" element={<SoporteWeb />} />
           </Route>
         </Routes>
       </AnimatePresence>

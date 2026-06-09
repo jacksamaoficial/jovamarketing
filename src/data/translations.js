@@ -82,13 +82,13 @@ export const translations = {
       description: 'Explora nuestro portafolio lleno de soluciones creativas, desde branding y diseño web hasta campañas de marketing que generan resultados.',
       projects: [
         {
-          title: 'UI de Banca de Nueva Generación',
+          title: 'Go-Phone — Web de Telefonía Móvil & Fibra',
         },
         {
-          title: 'Panel de Fintech',
+          title: 'Antares Grupo — Web de Seguridad Privada',
         },
         {
-          title: 'Sitio de Agencia de Marketing Digital',
+          title: 'Mecanautic — Web Venta de Motos Acuáticas',
         },
       ],
     },
@@ -256,13 +256,13 @@ export const translations = {
       description: 'Explore our portfolio full of creative solutions, from branding and web design to marketing campaigns that drive results.',
       projects: [
         {
-          title: 'Next-Gen Banking UI',
+          title: 'Go-Phone — Mobile & Fibre Web',
         },
         {
-          title: 'Fintech Dashboard',
+          title: 'Antares Grupo — Private Security Web',
         },
         {
-          title: 'Digital Marketing Agency Site',
+          title: 'Mecanautic — Jet Ski Sales Web',
         },
       ],
     },
@@ -430,13 +430,13 @@ export const translations = {
       description: 'Explore nosso portfólio cheio de soluções criativas, desde branding e web design até campanhas de marketing que geram resultados.',
       projects: [
         {
-          title: 'UI Bancária de Nova Geração',
+          title: 'Go-Phone — Web de Telefonia Móvel & Fibra',
         },
         {
-          title: 'Painel Fintech',
+          title: 'Antares Grupo — Web de Segurança Privada',
         },
         {
-          title: 'Site de Agência de Marketing Digital',
+          title: 'Mecanautic — Web Venda de Motos Aquáticas',
         },
       ],
     },
@@ -604,13 +604,13 @@ export const translations = {
       description: 'Erkunden Sie unser Portfolio voller kreativer Lösungen, von Branding und Webdesign bis hin zu Marketingkampagnen, die Ergebnisse liefern.',
       projects: [
         {
-          title: 'Banking UI der nächsten Generation',
+          title: 'Go-Phone — Mobilfunk & Glasfaser Web',
         },
         {
-          title: 'Fintech-Dashboard',
+          title: 'Antares Grupo — Web für Sicherheitsdienst',
         },
         {
-          title: 'Website für digitale Marketingagentur',
+          title: 'Mecanautic — Web für Wassermotorräder',
         },
       ],
     },

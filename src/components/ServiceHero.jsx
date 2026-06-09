@@ -68,32 +68,55 @@ const ServiceHero = ({
     <div className="relative min-h-screen flex items-center py-20">
       <div className="absolute top-0 right-0 w-[500px] h-[500px] bg-[#0745d5]/5 rounded-full blur-3xl -translate-y-1/2 translate-x-1/2"></div>
       <div className="container mx-auto px-6 relative z-10">
-        <motion.div
-          initial={{ opacity: 0, y: 30 }}
-          animate={{ opacity: 1, y: 0 }}
-          transition={{ duration: 0.8 }}
-        >
-          {icon && <div className="inline-flex items-center gap-2 mb-6 text-[#0745d5]">{icon}</div>}
-          <h1 className="text-6xl md:text-7xl lg:text-8xl font-black mb-6 text-[#0745d5] uppercase">
-            {title}
-          </h1>
-          {subtitle && (
-            <p className="text-3xl md:text-4xl font-bold text-[#353535] mb-8 max-w-3xl">
-              {subtitle}
-            </p>
-          )}
-        </motion.div>
+        <div className="grid grid-cols-1 lg:grid-cols-2 gap-12 items-start">
+          {/* Left column: all copy + button */}
+          <div>
+            <motion.div
+              initial={{ opacity: 0, y: 30 }}
+              animate={{ opacity: 1, y: 0 }}
+              transition={{ duration: 0.8 }}
+            >
+              {icon && <div className="inline-flex items-center gap-2 mb-6 text-[#0745d5]">{icon}</div>}
+              <h1 className="text-6xl md:text-7xl lg:text-8xl font-black mb-6 text-[#0745d5] uppercase">
+                {title}
+              </h1>
+              {subtitle && (
+                <p className="text-3xl md:text-4xl font-bold text-[#353535] mb-6 max-w-3xl">
+                  {subtitle}
+                </p>
+              )}
+            </motion.div>
 
-        <div className="grid grid-cols-1 lg:grid-cols-2 gap-12 items-center mb-8">
-          <motion.p
-            initial={{ opacity: 0, y: 30 }}
-            animate={{ opacity: 1, y: 0 }}
-            transition={{ duration: 0.8, delay: 0.2 }}
-            className="text-xl text-[#353535] leading-relaxed"
-          >
-            {description}
-          </motion.p>
+            <motion.p
+              initial={{ opacity: 0, y: 30 }}
+              animate={{ opacity: 1, y: 0 }}
+              transition={{ duration: 0.8, delay: 0.2 }}
+              className="text-xl text-[#353535] leading-relaxed mb-8"
+            >
+              {description}
+            </motion.p>
 
+            {button && (
+              <motion.div
+                initial={{ opacity: 0, y: 30 }}
+                animate={{ opacity: 1, y: 0 }}
+                transition={{ duration: 0.8, delay: 0.4 }}
+              >
+                <button
+                  onClick={button.onClick}
+                  className={
+                    'inline-flex items-center px-8 py-6 text-lg rounded-full shadow-lg shadow-[#0745d5]/20 ' +
+                    (button.className || '')
+                  }
+                >
+                  {button.label}
+                  {button.icon && <span className="ml-2">{button.icon}</span>}
+                </button>
+              </motion.div>
+            )}
+          </div>
+
+          {/* Right column: animation */}
           <motion.div
             initial={{ opacity: 0, scale: 0.9 }}
             animate={{ opacity: 1, scale: 1 }}
@@ -114,25 +137,6 @@ const ServiceHero = ({
             )}
           </motion.div>
         </div>
-
-        {button && (
-          <motion.div
-            initial={{ opacity: 0, y: 30 }}
-            animate={{ opacity: 1, y: 0 }}
-            transition={{ duration: 0.8, delay: 0.4 }}
-          >
-            <button
-              onClick={button.onClick}
-              className={
-                'px-8 py-6 text-lg rounded-full shadow-lg shadow-[#0745d5]/20 ' +
-                (button.className || '')
-              }
-            >
-              {button.label}
-              {button.icon && <span className="ml-2">{button.icon}</span>}
-            </button>
-          </motion.div>
-        )}
       </div>
     </div>
   );

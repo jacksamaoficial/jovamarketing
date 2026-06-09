@@ -5,26 +5,29 @@ import { ArrowUpRight } from 'lucide-react';
 import { useNavigate } from 'react-router-dom';
 import { useLanguage } from '@/contexts/LanguageContext';
 import { translations } from '@/data/translations';
+import imgGoPhone    from '@/images/go-phone.jpg';
+import imgAntares    from '@/images/antares-grupo.jpg';
+import imgMecanautic from '@/images/mecanautic.jpg';
 
 const projects = [
   {
     id: 1,
-    slug: 'social-media-app',
-    imgKey: "dark mode social media app on phone",
-    imgSrc: "https://horizons-cdn.hostinger.com/5557ac8a-0c4a-456a-9daa-180120e29912/tech-daily-lkyv7faumza-unsplash-2-FOBCl.jpg"
+    slug: 'go-phone',
+    imgKey: "Web Go-Phone — Telefonía Móvil & Fibra",
+    imgSrc: imgGoPhone,
   },
   {
     id: 2,
-    slug: 'fintech-dashboard',
-    imgKey: "fintech app on phone next to keyboard",
-    imgSrc: "https://horizons-cdn.hostinger.com/5557ac8a-0c4a-456a-9daa-180120e29912/gemini_generated_image_n6u5epn6u5epn6u5-5abrf-2-W2Hon.jpg"
+    slug: 'antares-grupo',
+    imgKey: "Web Antares Grupo — Seguridad Privada",
+    imgSrc: imgAntares,
   },
   {
     id: 3,
-    slug: 'digital-marketing-agency-site',
-    imgKey: "digital marketing agency website on phone",
-    imgSrc: "https://horizons-cdn.hostinger.com/5557ac8a-0c4a-456a-9daa-180120e29912/sumup-vsyr_mbh7q4-unsplash-2-Hxitr.jpg"
-  }
+    slug: 'mecanautic',
+    imgKey: "Web Mecanautic — Venta de Motos Acuáticas",
+    imgSrc: imgMecanautic,
+  },
 ];
 
 const Portfolio = () => {
