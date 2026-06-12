@@ -1,6 +1,7 @@
 import React, { useState, useEffect, useRef } from 'react';
 import { Helmet } from 'react-helmet';
 import { motion, AnimatePresence } from 'framer-motion';
+import emailjs from '@emailjs/browser';
 import {
   Check, ArrowRight, Shield, Clock, Users, RefreshCw,
   Send, Mail, Video, ChevronRight, Star,
@@ -428,6 +429,8 @@ const RESP = [
 function ContactSection() {
   const [step, setStep] = useState(1);
   const [done, setDone] = useState(false);
+  const [sending, setSending] = useState(false);
+  const [error, setError] = useState('');
   const [form, setForm] = useState({
     name: '', company: '', email: '', phone: '', sector: '',
     plan: '', hasWeb: 'Empiezo desde cero', message: '',
@@ -442,8 +445,30 @@ function ContactSection() {
   };
   const labelColors = (i) => i < step ? C.teal : i === step ? C.blue : '#bbb';
 
-  // Conectar con EmailJS o Formspree en handleSubmit
-  const handleSubmit = () => setDone(true);
+  const handleSubmit = () => {
+    setSending(true);
+    setError('');
+    emailjs.send(
+      import.meta.env.VITE_EMAILJS_SERVICE_ID,
+      import.meta.env.VITE_EMAILJS_TEMPLATE_ID,
+      {
+        name: form.name,
+        company: form.company,
+        email: form.email,
+        phone: form.phone,
+        sector: form.sector,
+        plan: form.plan,
+        hasWeb: form.hasWeb,
+        message: form.message,
+        timeline: form.timeline,
+        contactPref: form.contactPref,
+      },
+      { publicKey: import.meta.env.VITE_EMAILJS_PUBLIC_KEY }
+    )
+      .then(() => setDone(true))
+      .catch(() => setError('No se pudo enviar el formulario. Inténtalo de nuevo o escríbenos por WhatsApp.'))
+      .finally(() => setSending(false));
+  };
 
   return (
     <section id="contacto" style={{ background: '#fff' }}>
@@ -573,11 +598,16 @@ function ContactSection() {
                             Tus datos están seguros. No compartimos tu información con terceros y solo la usamos para preparar tu propuesta.
                           </div>
                         </div>
+                        {error && (
+                          <div style={{ background: '#fdecec', color: '#c0392b', fontSize: 14, fontWeight: 700, padding: '10px 14px', borderRadius: 10, marginBottom: 14 }}>
+                            {error}
+                          </div>
+                        )}
                         <div className="flex gap-3">
                           <button onClick={() => setStep(2)} style={{ background: 'transparent', color: '#888', fontSize: 15, fontWeight: 700, padding: '11px 18px', borderRadius: 100, border: `1.5px solid #e0e4f5`, cursor: 'pointer' }}>← Volver</button>
-                          <button onClick={handleSubmit}
-                            style={{ background: C.teal, color: '#fff', fontSize: 16, fontWeight: 900, padding: '12px 24px', borderRadius: 100, border: 'none', cursor: 'pointer', flex: 1, display: 'flex', alignItems: 'center', justifyContent: 'center', gap: 7 }}>
-                            <Send size={15} />Enviar · Alta por 1€
+                          <button onClick={handleSubmit} disabled={sending}
+                            style={{ background: C.teal, color: '#fff', fontSize: 16, fontWeight: 900, padding: '12px 24px', borderRadius: 100, border: 'none', cursor: sending ? 'not-allowed' : 'pointer', opacity: sending ? 0.7 : 1, flex: 1, display: 'flex', alignItems: 'center', justifyContent: 'center', gap: 7 }}>
+                            <Send size={15} />{sending ? 'Enviando...' : 'Enviar · Alta por 1€'}
                           </button>
                         </div>
                       </motion.div>
