@@ -7,13 +7,11 @@
 </IfModule>
 
 <IfModule mod_headers.c>
-  Header set X-Powered-By "Hostinger Horizons"
+  # Default: don't cache HTML (SPA entry point must always be fresh)
+  Header set Cache-Control "no-cache, no-store, must-revalidate"
 
-  # Cache everything on CDN by default
-  Header set Cache-Control "public, s-maxage=604800, max-age=0"
-  
-  # Cache in browser all assets
+  # Long cache for hashed static assets (filenames change on every build)
   <If "%{REQUEST_URI} =~ m#^/assets/.*$#">
-    Header set Cache-Control "public, max-age=604800"
+    Header set Cache-Control "public, max-age=604800, immutable"
   </If>
 </IfModule>

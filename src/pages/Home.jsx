@@ -15,8 +15,8 @@ const Home = () => {
   return (
     <>
       <Helmet>
-        <title>Creative Agency - Transform Your Brand</title>
-        <meta name="description" content="Award-winning marketing agency specializing in digital marketing, brand strategy, and creative solutions that drive results." />
+        <title>Marketing Digital y Diseño Web — JOVAMarketing</title>
+        <meta name="description" content="Creamos experiencias digitales excepcionales que cautivan audiencias y generan resultados medibles para marcas visionarias." />
       </Helmet>
       <Hero />
       <SectionAnimator><TrustedClients /></SectionAnimator>

@@ -22,6 +22,7 @@ const Header = () => {
     { name: t.about, href: '/#about' },
     { name: t.portfolio, href: '/#portfolio' },
     { name: t.testimonials, href: '/#testimonials' },
+    { name: 'Mi web por 1€', href: '/landing-web' },
   ];
 
   const handleScroll = () => {

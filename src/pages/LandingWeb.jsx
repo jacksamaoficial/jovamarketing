@@ -5,8 +5,18 @@ import {
   Check, ArrowRight, Shield, Clock, Users, RefreshCw,
   Send, Mail, Video, ChevronRight, Star,
   Leaf, Rocket, ShoppingCart, Diamond,
-  MessageCircle, Instagram,
+  MessageCircle, ExternalLink,
 } from 'lucide-react';
+
+import imgMecanautic from '../images/portfolio/mecanautic.png';
+import imgJoyeriaLuz from '../images/portfolio/joyeria-luz.png';
+import imgGoPhone from '../images/portfolio/go-phone.png';
+import imgCintaExposito from '../images/portfolio/cinta-exposito.png';
+import imgGingerGold from '../images/portfolio/ginger-gold.png';
+import imgSolucionesReales from '../images/portfolio/soluciones-reales.png';
+import imgMarineDeck from '../images/portfolio/marine-deck.png';
+import imgFresgilera from '../images/portfolio/fresgilera.png';
+import imgAntares from '../images/portfolio/antares.png';
 
 // ── Paleta de marca ──────────────────────────────────────────────────────
 const C = {
@@ -30,12 +40,12 @@ const fade = {
 
 const input = {
   width: '100%', height: 42, border: `1.5px solid ${C.border}`, borderRadius: 10,
-  padding: '0 14px', fontSize: 14, fontWeight: 600, color: '#222', outline: 'none', background: '#fff',
+  padding: '0 14px', fontSize: 16, fontWeight: 400, color: '#222', outline: 'none', background: '#fff',
 };
 
 const chip = (active) => ({
   border: `1.5px solid ${active ? C.blue : C.border}`, borderRadius: 100, padding: '7px 15px',
-  cursor: 'pointer', fontSize: 13, fontWeight: 700,
+  cursor: 'pointer', fontSize: 15, fontWeight: 700,
   color: active ? '#fff' : '#666', background: active ? C.blue : '#fff', transition: 'all .15s',
 });
 
@@ -44,18 +54,18 @@ function LandingNav({ onStart }) {
   return (
     <nav style={{ background: '#fff', borderBottom: `0.5px solid ${C.border}`, position: 'sticky', top: 0, zIndex: 40 }}>
       <div style={{ ...W, padding: '0 32px' }} className="flex items-center justify-between h-14">
-        <span style={{ color: C.blue, fontWeight: 900, fontSize: 18, textDecoration: 'underline', textUnderlineOffset: 3, letterSpacing: -0.3 }}>
+        <span style={{ color: C.blue, fontWeight: 900, fontSize: 20, textDecoration: 'underline', textUnderlineOffset: 3, letterSpacing: -0.3 }}>
           JOVAMarketing
         </span>
         <div className="hidden md:flex gap-7">
           {[['#planes', 'Planes'], ['#portafolio', 'Portafolio'], ['#contacto', 'Contacto']].map(([href, label]) => (
             <a key={label} href={href}
-              style={{ fontSize: 14, fontWeight: 700, color: '#444', textDecoration: 'none' }}
+              style={{ fontSize: 16, fontWeight: 700, color: '#444', textDecoration: 'none' }}
               className="hover:text-[#1847F0] transition-colors">{label}</a>
           ))}
         </div>
         <button onClick={onStart}
-          style={{ background: C.blue, color: '#fff', fontSize: 13, fontWeight: 800, padding: '9px 20px', borderRadius: 100, border: 'none', cursor: 'pointer' }}>
+          style={{ background: C.blue, color: '#fff', fontSize: 15, fontWeight: 800, padding: '9px 20px', borderRadius: 100, border: 'none', cursor: 'pointer' }}>
           Comenzar →
         </button>
       </div>
@@ -71,17 +81,17 @@ function HeroSection({ onPlans, onPortfolio }) {
       <div style={{ position: 'absolute', bottom: -40, left: '2%', width: 200, height: 200, background: C.blueLight, borderRadius: '50%', zIndex: 0 }} />
       <div style={{ ...W, padding: '56px 32px 48px', position: 'relative', zIndex: 1 }}>
         <motion.div style={{ maxWidth: 620 }} {...fade}>
-          <div style={{ display: 'inline-flex', alignItems: 'center', gap: 6, background: '#fff', border: `0.5px solid #c7d0f5`, color: C.blue, fontSize: 12, fontWeight: 800, letterSpacing: '.1em', textTransform: 'uppercase', padding: '6px 16px', borderRadius: 100, marginBottom: 22 }}>
+          <div style={{ display: 'inline-flex', alignItems: 'center', gap: 6, background: '#fff', border: `0.5px solid #c7d0f5`, color: C.blue, fontSize: 14, fontWeight: 800, letterSpacing: '.1em', textTransform: 'uppercase', padding: '6px 16px', borderRadius: 100, marginBottom: 22 }}>
             <span style={{ width: 6, height: 6, borderRadius: '50%', background: C.blue, display: 'inline-block' }} />
             Agencia creativa · Diseño web profesional
           </div>
-          <h1 style={{ fontSize: 'clamp(34px, 5vw, 52px)', fontWeight: 900, lineHeight: 1.08, letterSpacing: -1.5, marginBottom: 18 }}>
+          <h1 style={{ fontSize: 'clamp(40px, 6vw, 72px)', fontWeight: 900, lineHeight: 1.08, letterSpacing: -1.5, marginBottom: 18 }}>
             <span style={{ color: C.blue, display: 'block' }}>Tu web profesional</span>
             <span style={{ color: C.blue, display: 'block' }}>empieza por</span>
-            <span style={{ color: C.purple, display: 'block' }}>solo 1€.</span>
+            <span style={{ color: C.purple, display: 'block' }}>solo 1€</span>
           </h1>
-          <p style={{ fontSize: 16, color: '#555', fontWeight: 500, lineHeight: 1.7, marginBottom: 26, maxWidth: 500 }}>
-            Diseñamos, lanzamos y mantenemos tu sitio web con SEO, soporte mensual y todo incluido. Sin costes ocultos, sin complicaciones técnicas.
+          <p style={{ fontSize: 18, color: '#555', fontWeight: 500, lineHeight: 1.7, marginBottom: 26, maxWidth: 500 }}>
+            En JOVAMarketing estamos convencidos que la unión hace la fuerza, y tu empresa puede ser parte.
           </p>
           <div className="flex flex-wrap gap-2" style={{ marginBottom: 26 }}>
             {[
@@ -90,34 +100,34 @@ function HeroSection({ onPlans, onPortfolio }) {
               ['Soporte mensual', C.purpleLight, C.purpleDark],
               ['Sin letra pequeña', C.tealLight, C.tealDark],
             ].map(([label, bg, color]) => (
-              <span key={label} style={{ display: 'inline-flex', alignItems: 'center', gap: 5, fontSize: 13, fontWeight: 700, padding: '6px 14px', borderRadius: 100, background: bg, color }}>
+              <span key={label} style={{ display: 'inline-flex', alignItems: 'center', gap: 5, fontSize: 15, fontWeight: 700, padding: '6px 14px', borderRadius: 100, background: bg, color }}>
                 <Check size={13} />{label}
               </span>
             ))}
           </div>
           {/* Price anchor */}
-          <div style={{ display: 'inline-flex', alignItems: 'center', background: '#fff', border: `0.5px solid #c7d0f5`, borderRadius: 14, padding: '12px 20px', marginBottom: 28, gap: 0 }}>
+          <div className="inline-flex items-center flex-wrap" style={{ background: '#fff', border: `0.5px solid #c7d0f5`, borderRadius: 14, padding: '12px 16px', marginBottom: 28, gap: 0 }}>
             {[['Alta por solo', '1', ''], ['Planes desde', '99', '/mes'], ['Permanencia', '12 meses', '']].map(([lbl, val, sub], i) => (
               <React.Fragment key={lbl}>
-                {i > 0 && <div style={{ width: 0.5, height: 40, background: '#e0e4f5', margin: '0 18px' }} />}
+                {i > 0 && <div style={{ width: 0.5, height: 40, background: '#e0e4f5', margin: '0 10px' }} className="sm:!mx-[18px]" />}
                 <div>
-                  <div style={{ fontSize: 12, fontWeight: 700, color: '#888' }}>{lbl}</div>
-                  <div style={{ fontSize: val === '12 meses' ? 15 : 30, fontWeight: 900, color: C.blue, lineHeight: 1 }}>
-                    {val !== '12 meses' && <sup style={{ fontSize: 14, fontWeight: 700, verticalAlign: 'super' }}>€</sup>}
-                    {val}{sub && <span style={{ fontSize: 13, fontWeight: 700, color: '#888' }}>{sub}</span>}
+                  <div className="text-[12px] sm:text-sm" style={{ fontWeight: 700, color: '#888', whiteSpace: 'nowrap' }}>{lbl}</div>
+                  <div className={val === '12 meses' ? 'text-base sm:text-[17px]' : 'text-2xl sm:text-4xl'} style={{ fontWeight: 900, color: C.blue, lineHeight: 1, whiteSpace: 'nowrap' }}>
+                    {val !== '12 meses' && <sup style={{ fontSize: 16, fontWeight: 700, verticalAlign: 'super' }}>€</sup>}
+                    {val}{sub && <span style={{ fontSize: 15, fontWeight: 700, color: '#888' }}>{sub}</span>}
                   </div>
                 </div>
               </React.Fragment>
             ))}
           </div>
           <div className="flex flex-wrap gap-3 items-center">
-            <button onClick={onPlans} style={{ background: C.blue, color: '#fff', fontSize: 15, fontWeight: 900, padding: '14px 30px', borderRadius: 100, border: 'none', cursor: 'pointer' }}>
+            <button onClick={onPlans} style={{ background: C.blue, color: '#fff', fontSize: 17, fontWeight: 900, padding: '14px 30px', borderRadius: 100, border: 'none', cursor: 'pointer' }}>
               Ver mis planes →
             </button>
-            <button onClick={onPortfolio} style={{ background: 'transparent', color: C.blue, fontSize: 14, fontWeight: 800, padding: '13px 24px', borderRadius: 100, border: `1.5px solid ${C.blue}`, cursor: 'pointer' }}>
+            <button onClick={onPortfolio} style={{ background: 'transparent', color: C.blue, fontSize: 16, fontWeight: 800, padding: '13px 24px', borderRadius: 100, border: `1.5px solid ${C.blue}`, cursor: 'pointer' }}>
               Ver proyectos realizados
             </button>
-            <span style={{ display: 'inline-flex', alignItems: 'center', gap: 5, fontSize: 12, fontWeight: 700, color: '#666' }}>
+            <span style={{ display: 'inline-flex', alignItems: 'center', gap: 5, fontSize: 14, fontWeight: 700, color: '#666' }}>
               <Shield size={15} color={C.teal} />Garantía 30 días
             </span>
           </div>
@@ -139,27 +149,27 @@ function SocialProofBar() {
         <div style={{ display: 'flex', alignItems: 'center', gap: 10 }}>
           <div style={{ display: 'flex' }}>
             {avs.map((a, i) => (
-              <div key={a.i} style={{ width: 28, height: 28, borderRadius: '50%', border: '2px solid #fff', fontSize: 10, fontWeight: 900, display: 'flex', alignItems: 'center', justifyContent: 'center', background: a.bg, color: a.c, marginLeft: i === 0 ? 0 : -7 }}>{a.i}</div>
+              <div key={a.i} style={{ width: 28, height: 28, borderRadius: '50%', border: '2px solid #fff', fontSize: 12, fontWeight: 900, display: 'flex', alignItems: 'center', justifyContent: 'center', background: a.bg, color: a.c, marginLeft: i === 0 ? 0 : -7 }}>{a.i}</div>
             ))}
           </div>
-          <span style={{ fontSize: 13, fontWeight: 700, color: '#444' }}><strong style={{ color: C.blue }}>+47 negocios</strong> ya tienen su web con nosotros</span>
+          <span style={{ fontSize: 15, fontWeight: 700, color: '#444' }}><strong style={{ color: C.blue }}>+47 negocios</strong> ya tienen su web con nosotros</span>
         </div>
         <div style={{ width: 0.5, height: 28, background: '#e0e4f5' }} />
         <div style={{ textAlign: 'center' }}>
-          <div style={{ fontSize: 18, fontWeight: 900, color: C.blue, lineHeight: 1 }}>72h</div>
-          <div style={{ fontSize: 11, fontWeight: 700, color: '#888', textTransform: 'uppercase', letterSpacing: '.06em', marginTop: 2 }}>tiempo medio de entrega</div>
+          <div style={{ fontSize: 20, fontWeight: 900, color: C.blue, lineHeight: 1 }}>72h</div>
+          <div style={{ fontSize: 13, fontWeight: 700, color: '#888', textTransform: 'uppercase', letterSpacing: '.06em', marginTop: 2 }}>tiempo medio de entrega</div>
         </div>
         <div style={{ width: 0.5, height: 28, background: '#e0e4f5' }} />
         <div style={{ textAlign: 'center' }}>
-          <div style={{ fontSize: 18, fontWeight: 900, color: C.blue, lineHeight: 1 }}>4.9</div>
-          <div style={{ fontSize: 11, fontWeight: 700, color: '#888', textTransform: 'uppercase', letterSpacing: '.06em', marginTop: 2 }}>valoración media</div>
+          <div style={{ fontSize: 20, fontWeight: 900, color: C.blue, lineHeight: 1 }}>4.9</div>
+          <div style={{ fontSize: 13, fontWeight: 700, color: '#888', textTransform: 'uppercase', letterSpacing: '.06em', marginTop: 2 }}>valoración media</div>
         </div>
         <div style={{ width: 0.5, height: 28, background: '#e0e4f5' }} />
         <div style={{ display: 'flex', flexDirection: 'column', alignItems: 'flex-start', gap: 4 }}>
           <div style={{ display: 'flex', gap: 2 }}>
             {[...Array(5)].map((_, i) => <Star key={i} size={14} fill="#F59E0B" color="#F59E0B" />)}
           </div>
-          <span style={{ fontSize: 12, fontWeight: 700, color: '#666' }}>En Google Business</span>
+          <span style={{ fontSize: 14, fontWeight: 700, color: '#666' }}>En Google Business</span>
         </div>
       </div>
     </div>
@@ -213,18 +223,18 @@ function PlansSection({ onContact }) {
         <motion.div {...fade}>
           <Eyebrow>Planes y precios</Eyebrow>
           <SectionTitle sub={<><span style={{ color: C.purple }}>impulsa tu negocio</span></>}>Elige el plan que</SectionTitle>
-          <p style={{ fontSize: 15, color: '#555', fontWeight: 500, lineHeight: 1.7, maxWidth: 520, marginBottom: 28 }}>
+          <p style={{ fontSize: 17, color: '#555', fontWeight: 500, lineHeight: 1.7, maxWidth: 520, marginBottom: 28 }}>
             Sin sorpresas, sin letra pequeña. Todo lo que necesitas para tener presencia online profesional desde el primer día.
           </p>
           {/* Toggle */}
           <div style={{ display: 'flex', alignItems: 'center', gap: 12, marginBottom: 36 }}>
-            <span style={{ fontSize: 13, fontWeight: 700, color: annual ? '#aaa' : C.blue }}>Pago mensual</span>
+            <span style={{ fontSize: 15, fontWeight: 700, color: annual ? '#aaa' : C.blue }}>Pago mensual</span>
             <div onClick={() => setAnnual(v => !v)}
               style={{ width: 44, height: 24, background: annual ? C.blue : '#e0e4f5', borderRadius: 100, cursor: 'pointer', position: 'relative', transition: 'background .2s', flexShrink: 0 }}>
               <div style={{ position: 'absolute', top: 3, left: annual ? 23 : 3, width: 18, height: 18, background: '#fff', borderRadius: '50%', transition: 'left .2s' }} />
             </div>
-            <span style={{ fontSize: 13, fontWeight: 700, color: annual ? C.blue : '#aaa' }}>Pago anual</span>
-            {annual && <span style={{ background: C.tealLight, color: C.tealDark, fontSize: 12, fontWeight: 800, padding: '4px 12px', borderRadius: 100 }}>Ahorra 2 meses</span>}
+            <span style={{ fontSize: 15, fontWeight: 700, color: annual ? C.blue : '#aaa' }}>Pago anual</span>
+            {annual && <span style={{ background: C.tealLight, color: C.tealDark, fontSize: 14, fontWeight: 800, padding: '4px 12px', borderRadius: 100 }}>Ahorra 2 meses</span>}
           </div>
           {/* Cards */}
           <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4 mb-7">
@@ -234,35 +244,35 @@ function PlansSection({ onContact }) {
               return (
                 <div key={plan.id} style={{ background: '#fff', border: plan.featured ? `2px solid ${C.blue}` : `0.5px solid ${C.border}`, borderRadius: 16, padding: '24px 20px 22px', display: 'flex', flexDirection: 'column', position: 'relative' }}>
                   {plan.featured && (
-                    <div style={{ position: 'absolute', top: -12, left: '50%', transform: 'translateX(-50%)', background: C.blue, color: '#fff', fontSize: 11, fontWeight: 800, letterSpacing: '.08em', textTransform: 'uppercase', padding: '4px 14px', borderRadius: 100, whiteSpace: 'nowrap' }}>
+                    <div style={{ position: 'absolute', top: -12, left: '50%', transform: 'translateX(-50%)', background: C.blue, color: '#fff', fontSize: 13, fontWeight: 800, letterSpacing: '.08em', textTransform: 'uppercase', padding: '4px 14px', borderRadius: 100, whiteSpace: 'nowrap' }}>
                       ⭐ Más popular
                     </div>
                   )}
                   <div style={{ width: 38, height: 38, borderRadius: 10, background: plan.bg, display: 'flex', alignItems: 'center', justifyContent: 'center', marginBottom: 12 }}>
                     <Icon size={19} color={plan.color} />
                   </div>
-                  <div style={{ fontSize: 12, fontWeight: 900, letterSpacing: '.1em', textTransform: 'uppercase', color: plan.color, marginBottom: 8 }}>{plan.name}</div>
-                  <div style={{ fontSize: 36, fontWeight: 900, lineHeight: 1, color: plan.color, letterSpacing: -1 }}>
-                    <sup style={{ fontSize: 16, fontWeight: 700, verticalAlign: 'super' }}>€</sup>{price}
+                  <div style={{ fontSize: 14, fontWeight: 900, letterSpacing: '.1em', textTransform: 'uppercase', color: plan.color, marginBottom: 8 }}>{plan.name}</div>
+                  <div style={{ fontSize: 44, fontWeight: 900, lineHeight: 1, color: plan.color, letterSpacing: -1 }}>
+                    <sup style={{ fontSize: 18, fontWeight: 700, verticalAlign: 'super' }}>€</sup>{price}
                   </div>
-                  <div style={{ fontSize: 12, fontWeight: 700, color: '#aaa', marginBottom: 5 }}>
+                  <div style={{ fontSize: 14, fontWeight: 700, color: '#aaa', marginBottom: 5 }}>
                     / mes{annual && <span style={{ color: C.teal, fontWeight: 800 }}> · facturado anual</span>}
                   </div>
-                  <div style={{ display: 'inline-block', fontSize: 11, fontWeight: 800, padding: '3px 10px', borderRadius: 100, background: plan.bg, color: plan.dark, marginBottom: 12 }}>Alta por solo 1€</div>
+                  <div style={{ display: 'inline-block', fontSize: 13, fontWeight: 800, padding: '3px 10px', borderRadius: 100, background: plan.bg, color: plan.dark, marginBottom: 12 }}>Alta por solo 1€</div>
                   <hr style={{ border: 'none', borderTop: `0.5px solid #eef0f8`, margin: '10px 0' }} />
                   <ul style={{ listStyle: 'none', flex: 1, marginBottom: 14, padding: 0 }}>
                     {plan.features.map(f => (
-                      <li key={f} style={{ fontSize: 13, color: '#444', fontWeight: 600, padding: '5px 0', display: 'flex', alignItems: 'flex-start', gap: 8, lineHeight: 1.4 }}>
-                        <span style={{ width: 15, height: 15, borderRadius: '50%', background: plan.bg, color: plan.dark, fontSize: 9, fontWeight: 900, display: 'flex', alignItems: 'center', justifyContent: 'center', flexShrink: 0, marginTop: 1 }}>✓</span>
+                      <li key={f} style={{ fontSize: 15, color: '#444', fontWeight: 600, padding: '5px 0', display: 'flex', alignItems: 'flex-start', gap: 8, lineHeight: 1.4 }}>
+                        <span style={{ width: 15, height: 15, borderRadius: '50%', background: plan.bg, color: plan.dark, fontSize: 11, fontWeight: 900, display: 'flex', alignItems: 'center', justifyContent: 'center', flexShrink: 0, marginTop: 1 }}>✓</span>
                         {f}
                       </li>
                     ))}
                   </ul>
-                  <div style={{ borderRadius: 8, padding: '9px 12px', marginBottom: 14, fontSize: 12, fontWeight: 700, lineHeight: 1.45, background: plan.bg, color: plan.dark }}>
-                    <strong style={{ display: 'block', fontSize: 10, fontWeight: 900, textTransform: 'uppercase', letterSpacing: '.08em', opacity: .65, marginBottom: 2 }}>Soporte incluido</strong>
+                  <div style={{ borderRadius: 8, padding: '9px 12px', marginBottom: 14, fontSize: 14, fontWeight: 700, lineHeight: 1.45, background: plan.bg, color: plan.dark }}>
+                    <strong style={{ display: 'block', fontSize: 12, fontWeight: 900, textTransform: 'uppercase', letterSpacing: '.08em', opacity: .65, marginBottom: 2 }}>Soporte incluido</strong>
                     {plan.support}
                   </div>
-                  <button onClick={onContact} style={{ ...plan.btn, display: 'block', width: '100%', padding: 11, borderRadius: 100, fontSize: 13, fontWeight: 900, textAlign: 'center', cursor: 'pointer', border: plan.btn.border || 'none' }}>
+                  <button onClick={onContact} style={{ ...plan.btn, display: 'block', width: '100%', padding: 11, borderRadius: 100, fontSize: 15, fontWeight: 900, textAlign: 'center', cursor: 'pointer', border: plan.btn.border || 'none' }}>
                     Empezar por 1€ →
                   </button>
                 </div>
@@ -272,17 +282,17 @@ function PlansSection({ onContact }) {
           {/* Garantía */}
           <div style={{ background: C.bg, border: `0.5px solid ${C.border}`, borderRadius: 12, padding: '16px 22px', display: 'flex', alignItems: 'center', gap: 16, marginBottom: 32 }}>
             <Shield size={24} color={C.teal} style={{ flexShrink: 0 }} />
-            <div style={{ fontSize: 14, color: '#333', fontWeight: 600, lineHeight: 1.5 }}>
+            <div style={{ fontSize: 16, color: '#333', fontWeight: 600, lineHeight: 1.5 }}>
               <strong style={{ color: C.blue, fontWeight: 900 }}>Garantía de satisfacción 30 días.</strong> Si en el primer mes no estás satisfecho con tu web, te devolvemos el importe íntegro. Sin preguntas, sin burocracia.
             </div>
           </div>
           {/* FAQs */}
-          <div style={{ fontSize: 12, fontWeight: 800, textTransform: 'uppercase', letterSpacing: '.1em', color: '#888', marginBottom: 14 }}>Preguntas frecuentes</div>
+          <div style={{ fontSize: 14, fontWeight: 800, textTransform: 'uppercase', letterSpacing: '.1em', color: '#888', marginBottom: 14 }}>Preguntas frecuentes</div>
           <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
             {FAQS.map(faq => (
               <div key={faq.q} style={{ background: '#fff', border: `0.5px solid ${C.border}`, borderRadius: 12, padding: '16px 18px' }}>
-                <div style={{ fontSize: 14, fontWeight: 800, color: C.blue, marginBottom: 6 }}>{faq.q}</div>
-                <div style={{ fontSize: 13, color: '#555', fontWeight: 500, lineHeight: 1.6 }}>{faq.a}</div>
+                <div style={{ fontSize: 16, fontWeight: 800, color: C.blue, marginBottom: 6 }}>{faq.q}</div>
+                <div style={{ fontSize: 15, color: '#555', fontWeight: 500, lineHeight: 1.6 }}>{faq.a}</div>
               </div>
             ))}
           </div>
@@ -294,21 +304,25 @@ function PlansSection({ onContact }) {
 
 // ── Portafolio ───────────────────────────────────────────────────────────
 const PROJECTS = [
-  { id: 1, sector: 'restauracion', name: 'La Oliva Restaurante', desc: 'Web con carta digital, reservas online y Google Maps integrado.', plan: 'Business', emoji: '🍽️', metrics: ['+180%', '48h', '1€'], labels: ['reservas online', 'tiempo entrega', 'alta inicial'], tag: 'Restauración', tagBg: C.amberLight, tagColor: C.amberDark },
-  { id: 2, sector: 'salud', name: 'Clínica Bienestar', desc: 'Web corporativa con cita previa online y blog de salud posicionado.', plan: 'Business', emoji: '🏥', metrics: ['+240%', 'Top 3', '1€'], labels: ['citas online', 'Google local', 'alta inicial'], tag: 'Salud y bienestar', tagBg: C.tealLight, tagColor: C.tealDark },
-  { id: 3, sector: 'ecommerce', name: 'Floristería Pétalo', desc: 'Tienda online con 40 productos, pagos con Stripe y entrega a domicilio.', plan: 'Ecommerce', emoji: '💐', metrics: ['38', '+320%', '1€'], labels: ['pedidos 1er mes', 'ventas online', 'alta inicial'], tag: 'Ecommerce', tagBg: '#FBEAF0', tagColor: '#72243E' },
-  { id: 4, sector: 'comercio', name: 'Ferretería Gómez', desc: 'Catálogo de productos, WhatsApp directo y ficha Google Business optimizada.', plan: 'Starter', emoji: '🔧', metrics: ['+95%', '72h', '1€'], labels: ['consultas WhatsApp', 'tiempo entrega', 'alta inicial'], tag: 'Comercio local', tagBg: C.blueLight, tagColor: C.blueDark },
-  { id: 5, sector: 'servicios', name: 'Asesoría López', desc: 'Web corporativa con formulario de consulta, blog fiscal y SEO local.', plan: 'Business', emoji: '📊', metrics: ['+160%', 'Top 5', '1€'], labels: ['leads mensuales', 'Google Sevilla', 'alta inicial'], tag: 'Servicios', tagBg: C.purpleLight, tagColor: C.purpleDark },
-  { id: 6, sector: 'ecommerce', name: 'Moda Urbana Shop', desc: 'Tienda con 480 productos, variantes, ERP y recuperación de carritos.', plan: 'Ecommerce Pro', emoji: '👗', metrics: ['+410%', '480', '22%'], labels: ['facturación online', 'productos', 'carritos recuperados'], tag: 'Ecommerce', tagBg: '#FBEAF0', tagColor: '#72243E' },
+  { id: 1, sector: 'nautica', name: 'Mecanautic', desc: 'Distribuidor oficial Sea-Doo en Andalucía: venta de motos de agua, recambios y servicio técnico especializado.', plan: 'Business', image: imgMecanautic, url: 'https://www.mecanautic.es/', metrics: ['Web', 'SEO', '1€'], labels: ['responsive', 'local', 'alta inicial'], tag: 'Náutica', tagBg: C.blueLight, tagColor: C.blueDark },
+  { id: 2, sector: 'comercio', name: 'Joyería Luz', desc: 'Joyería y relojería en Lepe con catálogo online, marcas premium y servicio de grabado personalizado.', plan: 'Business', image: imgJoyeriaLuz, url: 'https://joyerialuz.com/', metrics: ['Catálogo', 'Grabados', '1€'], labels: ['online', 'a medida', 'alta inicial'], tag: 'Joyería', tagBg: C.amberLight, tagColor: C.amberDark },
+  { id: 3, sector: 'comercio', name: 'Go Phone', desc: 'Distribuidor autorizado Vodafone con tienda online de móviles, tarifas y soluciones de telefonía.', plan: 'Starter', image: imgGoPhone, url: 'https://go-phone.es/', metrics: ['Tienda', 'Tarifas', '1€'], labels: ['online', 'Vodafone', 'alta inicial'], tag: 'Telecomunicaciones', tagBg: C.purpleLight, tagColor: C.purpleDark },
+  { id: 4, sector: 'servicios', name: 'Cinta Expósito Seguros', desc: 'Correduría de seguros en Lepe con asesoramiento personalizado en seguros de vida, hogar y decesos.', plan: 'Starter', image: imgCintaExposito, url: 'http://cintaexpositoseguros.com/', metrics: ['Seguros', 'Cita', '1€'], labels: ['vida y hogar', 'online', 'alta inicial'], tag: 'Seguros', tagBg: C.tealLight, tagColor: C.tealDark },
+  { id: 5, sector: 'ecommerce', name: 'Ginger Gold', desc: 'Tienda online de joyería de acero bañada en oro: anillos, pendientes y pulseras con envíos a toda España.', plan: 'Ecommerce', image: imgGingerGold, url: 'https://joyeriagingergold.com/', metrics: ['Ecommerce', 'Pagos', '1€'], labels: ['joyería', 'online', 'alta inicial'], tag: 'Ecommerce', tagBg: '#FBEAF0', tagColor: '#72243E' },
+  { id: 6, sector: 'automocion', name: 'Soluciones Reales', desc: 'Taller especializado en reprogramación ECU, pre-ITV y mecánica general en la provincia de Huelva.', plan: 'Business', image: imgSolucionesReales, url: 'http://solucionesreales.es/', metrics: ['Reserva', 'SEO', '1€'], labels: ['online', 'Huelva', 'alta inicial'], tag: 'Automoción', tagBg: C.amberLight, tagColor: C.amberDark },
+  { id: 7, sector: 'nautica', name: 'Marine Deck', desc: 'Fabricante de tarimas náuticas de EVA a medida, con corte de precisión y diseños personalizados para embarcaciones.', plan: 'Business', image: imgMarineDeck, url: 'http://marinedeck.es/', metrics: ['Catálogo', 'Diseño', '1€'], labels: ['productos', 'a medida', 'alta inicial'], tag: 'Náutica', tagBg: C.blueLight, tagColor: C.blueDark },
+  { id: 8, sector: 'agro', name: 'Fresgilera', desc: 'Productora y exportadora de arándanos, maracuyá y mandarinas desde Lepe, con cadena de frío garantizada.', plan: 'Business', image: imgFresgilera, url: 'https://www.fresgilera.com/', metrics: ['Web', 'Multi-', '1€'], labels: ['corporativa', 'idioma', 'alta inicial'], tag: 'Agroalimentario', tagBg: C.tealLight, tagColor: C.tealDark },
+  { id: 9, sector: 'servicios', name: 'Antares Facility Services', desc: 'Soluciones integrales de seguridad, mantenimiento y limpieza para comunidades, polígonos y hoteles.', plan: 'Business', image: imgAntares, url: 'https://www.antares-grupo.es/es', metrics: ['10', 'B2B', '1€'], labels: ['servicios', 'corporativo', 'alta inicial'], tag: 'Servicios B2B', tagBg: C.purpleLight, tagColor: C.purpleDark },
 ];
 
 const SECTORS = [
   { id: 'all', label: 'Todos' },
-  { id: 'restauracion', label: 'Restauración' },
-  { id: 'salud', label: 'Salud' },
+  { id: 'nautica', label: 'Náutica' },
   { id: 'comercio', label: 'Comercio local' },
   { id: 'servicios', label: 'Servicios' },
   { id: 'ecommerce', label: 'Ecommerce' },
+  { id: 'automocion', label: 'Automoción' },
+  { id: 'agro', label: 'Agroalimentario' },
 ];
 
 function PortfolioSection({ onContact }) {
@@ -321,14 +335,14 @@ function PortfolioSection({ onContact }) {
         <motion.div {...fade}>
           <Eyebrow>Portafolio</Eyebrow>
           <SectionTitle sub={<><span style={{ color: C.purple }}>negocios reales</span></>}>Resultados reales,</SectionTitle>
-          <p style={{ fontSize: 15, color: '#555', fontWeight: 500, lineHeight: 1.7, maxWidth: 520, marginBottom: 28 }}>
+          <p style={{ fontSize: 17, color: '#555', fontWeight: 500, lineHeight: 1.7, maxWidth: 520, marginBottom: 28 }}>
             Cada web que lanzamos tiene un objetivo concreto: conseguirte clientes. Aquí algunos de los negocios que ya lo están logrando.
           </p>
           {/* Filtros */}
           <div className="flex flex-wrap gap-2 mb-8">
             {SECTORS.map(s => (
               <button key={s.id} onClick={() => setActive(s.id)}
-                style={{ padding: '8px 18px', borderRadius: 100, fontSize: 13, fontWeight: 700, cursor: 'pointer', border: `1.5px solid ${active === s.id ? C.blue : C.border}`, background: active === s.id ? C.blue : '#fff', color: active === s.id ? '#fff' : '#666', transition: 'all .15s' }}>
+                style={{ padding: '8px 18px', borderRadius: 100, fontSize: 15, fontWeight: 700, cursor: 'pointer', border: `1.5px solid ${active === s.id ? C.blue : C.border}`, background: active === s.id ? C.blue : '#fff', color: active === s.id ? '#fff' : '#666', transition: 'all .15s' }}>
                 {s.label}
               </button>
             ))}
@@ -341,21 +355,33 @@ function PortfolioSection({ onContact }) {
                   initial={{ opacity: 0, scale: 0.95 }} animate={{ opacity: 1, scale: 1 }}
                   exit={{ opacity: 0, scale: 0.95 }} transition={{ duration: 0.2 }}
                   style={{ background: '#fff', border: `0.5px solid ${C.border}`, borderRadius: 16, overflow: 'hidden' }}>
-                  <div style={{ height: 130, background: p.tagBg, display: 'flex', alignItems: 'center', justifyContent: 'center' }}>
-                    <span style={{ fontSize: 40 }}>{p.emoji}</span>
+                  <div style={{ height: 130, background: p.tagBg, display: 'flex', alignItems: 'center', justifyContent: 'center', overflow: 'hidden' }}>
+                    {p.image ? (
+                      <img src={p.image} alt={p.name} style={{ width: '100%', height: '100%', objectFit: 'cover', objectPosition: 'top' }} />
+                    ) : (
+                      <span style={{ fontSize: 46 }}>{p.emoji}</span>
+                    )}
                   </div>
                   <div style={{ padding: '16px 18px' }}>
-                    <span style={{ display: 'inline-block', fontSize: 10, fontWeight: 800, textTransform: 'uppercase', letterSpacing: '.08em', padding: '3px 10px', borderRadius: 100, background: p.tagBg, color: p.tagColor, marginBottom: 8 }}>{p.tag}</span>
-                    <div style={{ fontSize: 15, fontWeight: 900, color: C.blue, marginBottom: 4 }}>{p.name}</div>
-                    <div style={{ fontSize: 13, color: '#666', fontWeight: 500, lineHeight: 1.55, marginBottom: 12 }}>{p.desc}</div>
-                    <div style={{ display: 'inline-flex', alignItems: 'center', gap: 4, fontSize: 11, fontWeight: 800, background: C.blueLight, color: C.blueDark, padding: '3px 10px', borderRadius: 100, marginBottom: 12 }}>
-                      Plan {p.plan}
+                    <span style={{ display: 'inline-block', fontSize: 12, fontWeight: 800, textTransform: 'uppercase', letterSpacing: '.08em', padding: '3px 10px', borderRadius: 100, background: p.tagBg, color: p.tagColor, marginBottom: 8 }}>{p.tag}</span>
+                    <div style={{ fontSize: 17, fontWeight: 900, color: C.blue, marginBottom: 4 }}>{p.name}</div>
+                    <div style={{ fontSize: 15, color: '#666', fontWeight: 500, lineHeight: 1.55, marginBottom: 12 }}>{p.desc}</div>
+                    <div className="flex items-center gap-2 flex-wrap" style={{ marginBottom: 12 }}>
+                      <div style={{ display: 'inline-flex', alignItems: 'center', gap: 4, fontSize: 13, fontWeight: 800, background: C.blueLight, color: C.blueDark, padding: '3px 10px', borderRadius: 100 }}>
+                        Plan {p.plan}
+                      </div>
+                      {p.url && (
+                        <a href={p.url} target="_blank" rel="noopener noreferrer"
+                          style={{ display: 'inline-flex', alignItems: 'center', gap: 4, fontSize: 13, fontWeight: 800, color: C.purple, textDecoration: 'none' }}>
+                          Ver web <ExternalLink size={13} />
+                        </a>
+                      )}
                     </div>
                     <div className="flex gap-2">
                       {p.metrics.map((m, i) => (
                         <div key={i} style={{ flex: 1, background: C.bg, borderRadius: 8, padding: '8px 10px', textAlign: 'center' }}>
-                          <div style={{ fontSize: 14, fontWeight: 900, color: [C.blue, C.purple, C.teal][i], lineHeight: 1 }}>{m}</div>
-                          <div style={{ fontSize: 10, fontWeight: 700, color: '#888', marginTop: 3 }}>{p.labels[i]}</div>
+                          <div style={{ fontSize: 16, fontWeight: 900, color: [C.blue, C.purple, C.teal][i], lineHeight: 1 }}>{m}</div>
+                          <div style={{ fontSize: 12, fontWeight: 700, color: '#888', marginTop: 3 }}>{p.labels[i]}</div>
                         </div>
                       ))}
                     </div>
@@ -367,10 +393,10 @@ function PortfolioSection({ onContact }) {
           {/* CTA */}
           <div style={{ background: C.blue, borderRadius: 16, padding: '30px 32px', display: 'flex', alignItems: 'center', justifyContent: 'space-between', gap: 20, flexWrap: 'wrap' }}>
             <div>
-              <h3 style={{ fontSize: 20, fontWeight: 900, color: '#fff', marginBottom: 6, lineHeight: 1.2 }}>¿Tu negocio podría ser el próximo caso de éxito?</h3>
-              <p style={{ fontSize: 14, color: 'rgba(255,255,255,.75)', fontWeight: 500 }}>Alta por 1€ · Entrega en 48–72 h · Soporte incluido desde el primer día</p>
+              <h3 style={{ fontSize: 22, fontWeight: 900, color: '#fff', marginBottom: 6, lineHeight: 1.2 }}>¿Tu negocio podría ser el próximo caso de éxito?</h3>
+              <p style={{ fontSize: 16, color: 'rgba(255,255,255,.75)', fontWeight: 500 }}>Alta por 1€ · Entrega en 48–72 h · Soporte incluido desde el primer día</p>
             </div>
-            <button onClick={onContact} style={{ background: '#fff', color: C.blue, fontSize: 14, fontWeight: 900, padding: '12px 26px', borderRadius: 100, border: 'none', cursor: 'pointer', flexShrink: 0 }}>
+            <button onClick={onContact} style={{ background: '#fff', color: C.blue, fontSize: 16, fontWeight: 900, padding: '12px 26px', borderRadius: 100, border: 'none', cursor: 'pointer', flexShrink: 0 }}>
               Empezar por 1€ →
             </button>
           </div>
@@ -389,10 +415,9 @@ const TRUST = [
   { icon: RefreshCw, bg: C.amberLight, c: C.amberDark, name: 'Garantía 30 días', desc: 'Devolución completa si no estás satisfecho' },
 ];
 const CHANNELS = [
-  { icon: MessageCircle, name: 'WhatsApp directo', detail: '+34 600 000 000 · Resp. inmediata' },
-  { icon: Mail, name: 'Email', detail: 'hola@grupojova.es' },
-  { icon: Video, name: 'Videollamada', detail: 'Agenda una llamada gratuita de 20 min' },
-  { icon: Instagram, name: 'Instagram DM', detail: '@jovamarketing' },
+  { icon: MessageCircle, name: 'WhatsApp directo', detail: '+34 658 648 710 · Resp. inmediata', href: 'https://wa.me/34658648710' },
+  { icon: Mail, name: 'Email', detail: 'marketing@grupojova.es', href: 'mailto:marketing@grupojova.es' },
+  { icon: Video, name: 'Videollamada', detail: 'Agenda una llamada gratuita de 20 min', href: 'https://calendly.com/grupojovalepe/30min' },
 ];
 const RESP = [
   { label: 'Formulario web', val: '< 24 h', pct: 90, color: C.blue },
@@ -426,7 +451,7 @@ function ContactSection() {
         <motion.div {...fade}>
           <Eyebrow>✉ Contacto</Eyebrow>
           <SectionTitle sub={<><span style={{ color: C.purple }}>te respondemos en 24 h</span></>}>Empieza hoy,</SectionTitle>
-          <p style={{ fontSize: 15, color: '#555', fontWeight: 500, lineHeight: 1.7, maxWidth: 520, marginBottom: 36 }}>
+          <p style={{ fontSize: 17, color: '#555', fontWeight: 500, lineHeight: 1.7, maxWidth: 520, marginBottom: 36 }}>
             Cuéntanos tu negocio en 3 pasos y te preparamos una propuesta personalizada sin compromiso. Alta por 1€ — sin costes ocultos, sin letra pequeña.
           </p>
 
@@ -440,10 +465,10 @@ function ContactSection() {
                   return (
                     <React.Fragment key={i}>
                       <div style={{ display: 'flex', alignItems: 'center', gap: 8, flex: 1 }}>
-                        <div style={{ width: 26, height: 26, borderRadius: '50%', fontSize: 11, fontWeight: 900, display: 'flex', alignItems: 'center', justifyContent: 'center', flexShrink: 0, transition: 'all .2s', ...stepColors(i) }}>
+                        <div style={{ width: 26, height: 26, borderRadius: '50%', fontSize: 13, fontWeight: 900, display: 'flex', alignItems: 'center', justifyContent: 'center', flexShrink: 0, transition: 'all .2s', ...stepColors(i) }}>
                           {i < step ? '✓' : i}
                         </div>
-                        <span style={{ fontSize: 13, fontWeight: 800, color: labelColors(i), transition: 'color .2s' }}>{label}</span>
+                        <span style={{ fontSize: 15, fontWeight: 800, color: labelColors(i), transition: 'color .2s' }}>{label}</span>
                       </div>
                       {idx < 2 && <div style={{ width: 24, height: 1, background: '#e0e4f5', margin: '0 6px', flexShrink: 0 }} />}
                     </React.Fragment>
@@ -458,12 +483,12 @@ function ContactSection() {
                       <motion.div key="s1" initial={{ opacity: 0, x: 20 }} animate={{ opacity: 1, x: 0 }} exit={{ opacity: 0, x: -20 }} transition={{ duration: 0.18 }}>
                         <div style={{ display: 'flex', alignItems: 'center', gap: 8, background: C.amberLight, borderRadius: 10, padding: '11px 14px', marginBottom: 18 }}>
                           <div style={{ width: 8, height: 8, borderRadius: '50%', background: C.amber, flexShrink: 0 }} />
-                          <span style={{ fontSize: 13, fontWeight: 800, color: C.amberDark }}>Quedan 4 plazas disponibles este mes</span>
+                          <span style={{ fontSize: 15, fontWeight: 800, color: C.amberDark }}>Quedan 4 plazas disponibles este mes</span>
                         </div>
                         <div className="grid grid-cols-2 gap-3 mb-4">
                           {[['Nombre', 'name', 'Tu nombre', 'text', true], ['Empresa / Negocio', 'company', 'Nombre de tu negocio', 'text', true], ['Email', 'email', 'tu@email.com', 'email', true], ['Teléfono', 'phone', '+34 600 000 000', 'tel', false]].map(([lbl, key, ph, type, req]) => (
                             <div key={key}>
-                              <label style={{ display: 'block', fontSize: 13, fontWeight: 800, color: '#333', marginBottom: 7 }}>
+                              <label style={{ display: 'block', fontSize: 15, fontWeight: 800, color: '#333', marginBottom: 7 }}>
                                 {lbl} {req && <span style={{ color: C.blue }}>*</span>}
                               </label>
                               <input value={form[key]} onChange={e => set(key, e.target.value)} placeholder={ph} type={type} style={input} />
@@ -471,14 +496,14 @@ function ContactSection() {
                           ))}
                         </div>
                         <div style={{ marginBottom: 18 }}>
-                          <label style={{ display: 'block', fontSize: 13, fontWeight: 800, color: '#333', marginBottom: 8 }}>Sector de tu negocio</label>
+                          <label style={{ display: 'block', fontSize: 15, fontWeight: 800, color: '#333', marginBottom: 8 }}>Sector de tu negocio</label>
                           <div className="flex flex-wrap gap-2">
                             {SECTOR_OPTS.map(s => (
                               <button key={s} onClick={() => set('sector', s)} style={chip(form.sector === s)}>{s}</button>
                             ))}
                           </div>
                         </div>
-                        <button onClick={() => setStep(2)} style={{ background: C.blue, color: '#fff', fontSize: 14, fontWeight: 900, padding: '12px 24px', borderRadius: 100, border: 'none', cursor: 'pointer', width: '100%', marginTop: 6 }}>
+                        <button onClick={() => setStep(2)} style={{ background: C.blue, color: '#fff', fontSize: 16, fontWeight: 900, padding: '12px 24px', borderRadius: 100, border: 'none', cursor: 'pointer', width: '100%', marginTop: 6 }}>
                           Continuar → Paso 2 de 3
                         </button>
                       </motion.div>
@@ -487,19 +512,19 @@ function ContactSection() {
                     {step === 2 && (
                       <motion.div key="s2" initial={{ opacity: 0, x: 20 }} animate={{ opacity: 1, x: 0 }} exit={{ opacity: 0, x: -20 }} transition={{ duration: 0.18 }}>
                         <div style={{ marginBottom: 18 }}>
-                          <label style={{ display: 'block', fontSize: 13, fontWeight: 800, color: '#333', marginBottom: 8 }}>¿Qué plan te interesa? <span style={{ color: C.blue }}>*</span></label>
+                          <label style={{ display: 'block', fontSize: 15, fontWeight: 800, color: '#333', marginBottom: 8 }}>¿Qué plan te interesa? <span style={{ color: C.blue }}>*</span></label>
                           <div className="grid grid-cols-2 gap-2">
                             {PLANS.map(p => (
                               <div key={p.id} onClick={() => set('plan', p.name)}
                                 style={{ border: `1.5px solid ${form.plan === p.name ? p.color : C.border}`, borderRadius: 10, padding: '12px 14px', cursor: 'pointer', background: form.plan === p.name ? p.bg : '#fff', transition: 'all .15s' }}>
-                                <div style={{ fontSize: 13, fontWeight: 900, color: p.color }}>{p.name}</div>
-                                <div style={{ fontSize: 12, fontWeight: 700, color: '#aaa', marginTop: 2 }}>€{p.monthly}/mes</div>
+                                <div style={{ fontSize: 15, fontWeight: 900, color: p.color }}>{p.name}</div>
+                                <div style={{ fontSize: 14, fontWeight: 700, color: '#aaa', marginTop: 2 }}>€{p.monthly}/mes</div>
                               </div>
                             ))}
                           </div>
                         </div>
                         <div style={{ marginBottom: 18 }}>
-                          <label style={{ display: 'block', fontSize: 13, fontWeight: 800, color: '#333', marginBottom: 8 }}>¿Tienes ya alguna web o dominio?</label>
+                          <label style={{ display: 'block', fontSize: 15, fontWeight: 800, color: '#333', marginBottom: 8 }}>¿Tienes ya alguna web o dominio?</label>
                           <div className="flex flex-wrap gap-2">
                             {['Tengo web actual', 'Tengo dominio', 'Empiezo desde cero'].map(s => (
                               <button key={s} onClick={() => set('hasWeb', s)} style={chip(form.hasWeb === s)}>{s}</button>
@@ -507,13 +532,13 @@ function ContactSection() {
                           </div>
                         </div>
                         <div style={{ marginBottom: 18 }}>
-                          <label style={{ display: 'block', fontSize: 13, fontWeight: 800, color: '#333', marginBottom: 8 }}>¿Qué necesitas que sepa tu equipo?</label>
+                          <label style={{ display: 'block', fontSize: 15, fontWeight: 800, color: '#333', marginBottom: 8 }}>¿Qué necesitas que sepa tu equipo?</label>
                           <textarea value={form.message} onChange={e => set('message', e.target.value)} placeholder="Cuéntanos brevemente tu negocio y qué esperas de tu nueva web..."
-                            style={{ width: '100%', height: 96, border: `1.5px solid ${C.border}`, borderRadius: 10, padding: '12px 14px', fontSize: 14, fontWeight: 500, color: '#222', outline: 'none', resize: 'none', lineHeight: 1.6 }} />
+                            style={{ width: '100%', height: 96, border: `1.5px solid ${C.border}`, borderRadius: 10, padding: '12px 14px', fontSize: 16, fontWeight: 400, color: '#222', outline: 'none', resize: 'none', lineHeight: 1.6 }} />
                         </div>
                         <div className="flex gap-3">
-                          <button onClick={() => setStep(1)} style={{ background: 'transparent', color: '#888', fontSize: 13, fontWeight: 700, padding: '11px 18px', borderRadius: 100, border: `1.5px solid #e0e4f5`, cursor: 'pointer' }}>← Volver</button>
-                          <button onClick={() => setStep(3)} style={{ background: C.blue, color: '#fff', fontSize: 14, fontWeight: 900, padding: '12px 24px', borderRadius: 100, border: 'none', cursor: 'pointer', flex: 1 }}>
+                          <button onClick={() => setStep(1)} style={{ background: 'transparent', color: '#888', fontSize: 15, fontWeight: 700, padding: '11px 18px', borderRadius: 100, border: `1.5px solid #e0e4f5`, cursor: 'pointer' }}>← Volver</button>
+                          <button onClick={() => setStep(3)} style={{ background: C.blue, color: '#fff', fontSize: 16, fontWeight: 900, padding: '12px 24px', borderRadius: 100, border: 'none', cursor: 'pointer', flex: 1 }}>
                             Continuar → Paso 3 de 3
                           </button>
                         </div>
@@ -523,7 +548,7 @@ function ContactSection() {
                     {step === 3 && (
                       <motion.div key="s3" initial={{ opacity: 0, x: 20 }} animate={{ opacity: 1, x: 0 }} exit={{ opacity: 0, x: -20 }} transition={{ duration: 0.18 }}>
                         <div style={{ marginBottom: 18 }}>
-                          <label style={{ display: 'block', fontSize: 13, fontWeight: 800, color: '#333', marginBottom: 8 }}>¿Cuándo quieres empezar? <span style={{ color: C.blue }}>*</span></label>
+                          <label style={{ display: 'block', fontSize: 15, fontWeight: 800, color: '#333', marginBottom: 8 }}>¿Cuándo quieres empezar? <span style={{ color: C.blue }}>*</span></label>
                           <div className="flex flex-wrap gap-2">
                             {['Lo antes posible', 'Esta semana', 'Este mes', 'Estoy explorando'].map(s => (
                               <button key={s} onClick={() => set('timeline', s)} style={chip(form.timeline === s)}>{s}</button>
@@ -531,7 +556,7 @@ function ContactSection() {
                           </div>
                         </div>
                         <div style={{ marginBottom: 18 }}>
-                          <label style={{ display: 'block', fontSize: 13, fontWeight: 800, color: '#333', marginBottom: 8 }}>¿Cómo prefieres que te contactemos?</label>
+                          <label style={{ display: 'block', fontSize: 15, fontWeight: 800, color: '#333', marginBottom: 8 }}>¿Cómo prefieres que te contactemos?</label>
                           <div className="flex flex-wrap gap-2">
                             {['Email', 'WhatsApp', 'Videollamada', 'Teléfono'].map(s => (
                               <button key={s} onClick={() => set('contactPref', s)} style={chip(form.contactPref === s)}>{s}</button>
@@ -540,18 +565,18 @@ function ContactSection() {
                         </div>
                         <label style={{ display: 'flex', alignItems: 'center', gap: 8, cursor: 'pointer', marginBottom: 16 }}>
                           <input type="checkbox" checked={form.consent} onChange={e => set('consent', e.target.checked)} style={{ width: 16, height: 16, accentColor: C.blue }} />
-                          <span style={{ color: '#666', fontWeight: 600, fontSize: 13 }}>Acepto recibir información sobre los planes web de JOVAMarketing</span>
+                          <span style={{ color: '#666', fontWeight: 600, fontSize: 15 }}>Acepto recibir información sobre los planes web de JOVAMarketing</span>
                         </label>
                         <div style={{ background: C.bg, borderRadius: 10, padding: '13px 16px', marginBottom: 18, display: 'flex', alignItems: 'flex-start', gap: 10 }}>
                           <Shield size={16} color={C.teal} style={{ flexShrink: 0, marginTop: 2 }} />
-                          <div style={{ fontSize: 12.5, color: '#555', fontWeight: 500, lineHeight: 1.6 }}>
+                          <div style={{ fontSize: 14, color: '#555', fontWeight: 500, lineHeight: 1.6 }}>
                             Tus datos están seguros. No compartimos tu información con terceros y solo la usamos para preparar tu propuesta.
                           </div>
                         </div>
                         <div className="flex gap-3">
-                          <button onClick={() => setStep(2)} style={{ background: 'transparent', color: '#888', fontSize: 13, fontWeight: 700, padding: '11px 18px', borderRadius: 100, border: `1.5px solid #e0e4f5`, cursor: 'pointer' }}>← Volver</button>
+                          <button onClick={() => setStep(2)} style={{ background: 'transparent', color: '#888', fontSize: 15, fontWeight: 700, padding: '11px 18px', borderRadius: 100, border: `1.5px solid #e0e4f5`, cursor: 'pointer' }}>← Volver</button>
                           <button onClick={handleSubmit}
-                            style={{ background: C.teal, color: '#fff', fontSize: 14, fontWeight: 900, padding: '12px 24px', borderRadius: 100, border: 'none', cursor: 'pointer', flex: 1, display: 'flex', alignItems: 'center', justifyContent: 'center', gap: 7 }}>
+                            style={{ background: C.teal, color: '#fff', fontSize: 16, fontWeight: 900, padding: '12px 24px', borderRadius: 100, border: 'none', cursor: 'pointer', flex: 1, display: 'flex', alignItems: 'center', justifyContent: 'center', gap: 7 }}>
                             <Send size={15} />Enviar · Alta por 1€
                           </button>
                         </div>
@@ -564,13 +589,13 @@ function ContactSection() {
                   <div style={{ width: 60, height: 60, borderRadius: '50%', background: C.tealLight, display: 'flex', alignItems: 'center', justifyContent: 'center', margin: '0 auto 18px' }}>
                     <Check size={30} color={C.teal} />
                   </div>
-                  <div style={{ fontSize: 20, fontWeight: 900, color: C.blue, marginBottom: 8 }}>¡Recibido! Te contactamos hoy</div>
-                  <div style={{ fontSize: 14, color: '#666', fontWeight: 500, lineHeight: 1.7, marginBottom: 22 }}>
+                  <div style={{ fontSize: 22, fontWeight: 900, color: C.blue, marginBottom: 8 }}>¡Recibido! Te contactamos hoy</div>
+                  <div style={{ fontSize: 16, color: '#666', fontWeight: 500, lineHeight: 1.7, marginBottom: 22 }}>
                     Un miembro del equipo de JOVAMarketing se pondrá en contacto contigo en menos de 24 horas con tu propuesta personalizada.
                   </div>
                   <div style={{ display: 'flex', flexDirection: 'column', gap: 8, alignItems: 'center' }}>
                     {[['⏱', 'Respuesta en menos de 24 h'], ['💶', 'Alta por solo 1€'], ['🛡️', 'Sin compromisos previos']].map(([icon, txt]) => (
-                      <div key={txt} style={{ display: 'inline-flex', alignItems: 'center', gap: 7, background: C.blueLight, color: C.blueDark, fontSize: 13, fontWeight: 800, padding: '7px 16px', borderRadius: 100 }}>
+                      <div key={txt} style={{ display: 'inline-flex', alignItems: 'center', gap: 7, background: C.blueLight, color: C.blueDark, fontSize: 15, fontWeight: 800, padding: '7px 16px', borderRadius: 100 }}>
                         {icon} {txt}
                       </div>
                     ))}
@@ -583,31 +608,32 @@ function ContactSection() {
             <div className="flex flex-col gap-4">
               {/* Canales */}
               <div style={{ background: C.blue, borderRadius: 16, padding: '20px 20px' }}>
-                <div style={{ fontSize: 12, fontWeight: 900, color: 'rgba(255,255,255,.7)', marginBottom: 14, textTransform: 'uppercase', letterSpacing: '.08em' }}>También puedes contactarnos por</div>
+                <div style={{ fontSize: 14, fontWeight: 900, color: 'rgba(255,255,255,.7)', marginBottom: 14, textTransform: 'uppercase', letterSpacing: '.08em' }}>También puedes contactarnos por</div>
                 {CHANNELS.map((ch, i) => {
                   const Icon = ch.icon;
                   return (
-                    <div key={ch.name} style={{ display: 'flex', alignItems: 'center', gap: 12, padding: '10px 0', borderBottom: i < CHANNELS.length - 1 ? '0.5px solid rgba(255,255,255,.1)' : 'none', cursor: 'pointer' }}>
+                    <a key={ch.name} href={ch.href} target="_blank" rel="noopener noreferrer"
+                      style={{ display: 'flex', alignItems: 'center', gap: 12, padding: '10px 0', borderBottom: i < CHANNELS.length - 1 ? '0.5px solid rgba(255,255,255,.1)' : 'none', cursor: 'pointer', textDecoration: 'none' }}>
                       <div style={{ width: 34, height: 34, borderRadius: 9, background: 'rgba(255,255,255,.15)', display: 'flex', alignItems: 'center', justifyContent: 'center', flexShrink: 0 }}>
                         <Icon size={17} color="#fff" />
                       </div>
                       <div style={{ flex: 1 }}>
-                        <div style={{ fontSize: 13, fontWeight: 800, color: '#fff' }}>{ch.name}</div>
-                        <div style={{ fontSize: 12, fontWeight: 600, color: 'rgba(255,255,255,.65)' }}>{ch.detail}</div>
+                        <div style={{ fontSize: 15, fontWeight: 800, color: '#fff' }}>{ch.name}</div>
+                        <div style={{ fontSize: 14, fontWeight: 600, color: 'rgba(255,255,255,.65)' }}>{ch.detail}</div>
                       </div>
                       <ChevronRight size={14} color="rgba(255,255,255,.4)" />
-                    </div>
+                    </a>
                   );
                 })}
               </div>
               {/* Tiempos de respuesta */}
               <div style={{ background: '#fff', border: `0.5px solid ${C.border}`, borderRadius: 16, padding: '18px 20px' }}>
-                <div style={{ fontSize: 12, fontWeight: 800, color: '#888', textTransform: 'uppercase', letterSpacing: '.08em', marginBottom: 14 }}>Nuestros tiempos de respuesta</div>
+                <div style={{ fontSize: 14, fontWeight: 800, color: '#888', textTransform: 'uppercase', letterSpacing: '.08em', marginBottom: 14 }}>Nuestros tiempos de respuesta</div>
                 {RESP.map(r => (
                   <div key={r.label} style={{ marginBottom: 12 }}>
                     <div style={{ display: 'flex', justifyContent: 'space-between', marginBottom: 5 }}>
-                      <span style={{ fontSize: 13, fontWeight: 700, color: '#444' }}>{r.label}</span>
-                      <span style={{ fontSize: 13, fontWeight: 900, color: r.color }}>{r.val}</span>
+                      <span style={{ fontSize: 15, fontWeight: 700, color: '#444' }}>{r.label}</span>
+                      <span style={{ fontSize: 15, fontWeight: 900, color: r.color }}>{r.val}</span>
                     </div>
                     <div style={{ height: 4, background: '#eef0f8', borderRadius: 2 }}>
                       <div style={{ height: 4, borderRadius: 2, background: r.color, width: `${r.pct}%` }} />
@@ -617,7 +643,7 @@ function ContactSection() {
               </div>
               {/* Trust */}
               <div style={{ background: '#fff', border: `0.5px solid ${C.border}`, borderRadius: 16, padding: '18px 20px' }}>
-                <div style={{ fontSize: 13, fontWeight: 900, color: C.blue, marginBottom: 14, display: 'flex', alignItems: 'center', gap: 7 }}>
+                <div style={{ fontSize: 15, fontWeight: 900, color: C.blue, marginBottom: 14, display: 'flex', alignItems: 'center', gap: 7 }}>
                   <Shield size={15} color={C.teal} />Por qué confiar en nosotros
                 </div>
                 {TRUST.map((t, i) => {
@@ -628,8 +654,8 @@ function ContactSection() {
                         <Icon size={17} color={t.c} />
                       </div>
                       <div>
-                        <div style={{ fontSize: 13, fontWeight: 800, color: '#222', marginBottom: 2 }}>{t.name}</div>
-                        <div style={{ fontSize: 12, fontWeight: 500, color: '#888', lineHeight: 1.45 }}>{t.desc}</div>
+                        <div style={{ fontSize: 15, fontWeight: 800, color: '#222', marginBottom: 2 }}>{t.name}</div>
+                        <div style={{ fontSize: 14, fontWeight: 500, color: '#888', lineHeight: 1.45 }}>{t.desc}</div>
                       </div>
                     </div>
                   );
@@ -657,9 +683,9 @@ function FloatingCTA({ onClick }) {
     <AnimatePresence>
       {visible && (
         <motion.div key="fcta" initial={{ opacity: 0, y: 20 }} animate={{ opacity: 1, y: 0 }} exit={{ opacity: 0, y: 20 }}
-          className="fixed right-6 bottom-6 z-50">
+          className="hidden sm:block fixed right-6 bottom-6 z-50">
           <button onClick={onClick}
-            style={{ background: C.blue, color: '#fff', fontSize: 14, fontWeight: 900, padding: '13px 24px', borderRadius: 100, border: 'none', cursor: 'pointer', boxShadow: `0 4px 24px ${C.blue}55`, display: 'flex', alignItems: 'center', gap: 7 }}>
+            style={{ background: C.blue, color: '#fff', fontSize: 16, fontWeight: 900, padding: '13px 24px', borderRadius: 100, border: 'none', cursor: 'pointer', boxShadow: `0 4px 24px ${C.blue}55`, display: 'flex', alignItems: 'center', gap: 7 }}>
             Empezar por 1€ <ArrowRight size={17} />
           </button>
         </motion.div>
@@ -671,7 +697,7 @@ function FloatingCTA({ onClick }) {
 // ── Helpers ───────────────────────────────────────────────────────────────
 function Eyebrow({ children }) {
   return (
-    <div style={{ display: 'inline-flex', alignItems: 'center', gap: 6, background: '#fff', border: `0.5px solid #c7d0f5`, color: C.blue, fontSize: 12, fontWeight: 800, letterSpacing: '.1em', textTransform: 'uppercase', padding: '6px 16px', borderRadius: 100, marginBottom: 16 }}>
+    <div style={{ display: 'inline-flex', alignItems: 'center', gap: 6, background: '#fff', border: `0.5px solid #c7d0f5`, color: C.blue, fontSize: 14, fontWeight: 800, letterSpacing: '.1em', textTransform: 'uppercase', padding: '6px 16px', borderRadius: 100, marginBottom: 16 }}>
       {children}
     </div>
   );
@@ -679,7 +705,7 @@ function Eyebrow({ children }) {
 
 function SectionTitle({ children, sub }) {
   return (
-    <h2 style={{ fontSize: 'clamp(26px, 4vw, 36px)', fontWeight: 900, color: C.blue, lineHeight: 1.12, letterSpacing: -0.8, marginBottom: 10 }}>
+    <h2 style={{ fontSize: 'clamp(30px, 4.5vw, 44px)', fontWeight: 900, color: C.blue, lineHeight: 1.12, letterSpacing: -0.8, marginBottom: 10 }}>
       {children}<br />{sub}
     </h2>
   );
